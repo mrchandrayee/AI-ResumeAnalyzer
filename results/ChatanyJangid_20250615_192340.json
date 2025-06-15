@@ -1,0 +1,37 @@
+{
+  "candidate_name": "ChatanyJangid",
+  "timestamp": "2025-06-15T19:23:40.415588",
+  "analysis": {
+    "overall_assessment": {
+      "total_score": 85,
+      "match_percentage": "85%",
+      "eligibility": "GOOD_MATCH",
+      "recommendation": "INTERVIEW",
+      "key_strengths": [
+        "HTML",
+        "CSS",
+        "ReactJS",
+        "Next.js",
+        "JavaScript",
+        "Redux Toolkit",
+        "Tailwind CSS"
+      ],
+      "missing_mandatory": [
+        "Axios",
+        "JSON",
+        "REST APIs"
+      ],
+      "critical_missing": [
+        "Axios",
+        "JSON"
+      ],
+      "skill_verification": {
+        "nextjs_found": true,
+        "axios_found": false,
+        "json_found": false,
+        "react_found": true
+      }
+    }
+  },
+  "invitation": null
+}

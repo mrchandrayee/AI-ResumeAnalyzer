@@ -1,0 +1,28 @@
+{
+  "candidate_name": "TalhaChinchali",
+  "timestamp": "2025-06-15T14:27:03.436986",
+  "analysis": {
+    "overall_assessment": {
+      "total_score": 95,
+      "match_percentage": "95%",
+      "eligibility": "EXCELLENT_MATCH",
+      "recommendation": "STRONG_HIRE",
+      "key_strengths": [
+        "HTML5",
+        "CSS3",
+        "React.js",
+        "Next.js",
+        "Tailwind CSS",
+        "REST APIs",
+        "Axios",
+        "JSON",
+        "WebSockets",
+        "Framer Motion"
+      ],
+      "missing_mandatory": [
+        "Redux"
+      ]
+    }
+  },
+  "invitation": "Hi TalhaChinchali,\n\nWe were excited to see your application for the React Frontend Developer position at Faskum Technologies. It's clear that you have a strong foundation in HTML5, CSS3, and React.js, as well as impressive experience with Next.js and Tailwind CSS.\n\nYour work at Lattech, particularly your leadership role in developing a vehicle telematics application for Taabi, caught our attention. The fact that you've worked on both backend and frontend development, as well as your experience in developing real-time auction platforms like TrainBid, aligns well with the dynamic nature of the project that we're currently working on.\n\nWe believe that your skill set and experience could bring a lot of value to our team, and we'd love to get to know you better. Would you be available for an interview next week to discuss your experience and how it could translate to success at Faskum Technologies?\n\nLooking forward to connecting!\nBest regards,\nHR Team at Faskum Technologies"
+}

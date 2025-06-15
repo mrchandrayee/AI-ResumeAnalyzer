@@ -1,0 +1,26 @@
+{
+  "candidate_name": "ParmanandChared",
+  "timestamp": "2025-06-15T14:03:58.123509",
+  "analysis": {
+    "overall_assessment": {
+      "total_score": 95,
+      "match_percentage": "95%",
+      "eligibility": "EXCELLENT_MATCH",
+      "recommendation": "STRONG_HIRE",
+      "key_strengths": [
+        "HTML5",
+        "CSS3",
+        "React JS",
+        "Redux",
+        "Tailwind CSS",
+        "RESTful APIs",
+        "JSON"
+      ],
+      "missing_mandatory": [
+        "Next.js",
+        "Axios"
+      ]
+    }
+  },
+  "invitation": "Hi ParmanandChared,\n\nWe really enjoyed learning about your experience and skills when we came across your resume. Your expertise in React JS, Redux, and RESTful APIs certainly caught our attention. It seems like you've been able to achieve great results in software development, especially with your ability to solve complex problems through logical and innovative thinking.\n\nWe're impressed by your passion for new technologies and the collaborative environment you’re seeking aligns with our culture at Faskum Technologies. We think you might be a great fit for our team as a React Frontend Developer.\n\nWe’d love to invite you to come by for an interview, so we can discuss how your skills and our company's values might match up. We’re especially interested in hearing more about your experience with scalable system design and API integration.\n\nLooking forward to connecting!\n\nBest regards,\nHR Team at\nFaskum Technologies"
+}

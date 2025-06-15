@@ -1,0 +1,8 @@
+openai
+PyPDF2
+pathlib
+python-dotenv
+flask
+werkzeug
+gunicorn
+psutil

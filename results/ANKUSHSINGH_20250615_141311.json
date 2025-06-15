@@ -1,0 +1,26 @@
+{
+  "candidate_name": "ANKUSHSINGH",
+  "timestamp": "2025-06-15T14:13:11.465523",
+  "analysis": {
+    "overall_assessment": {
+      "total_score": 95,
+      "match_percentage": "95%",
+      "eligibility": "EXCELLENT_MATCH",
+      "recommendation": "STRONG_HIRE",
+      "key_strengths": [
+        "HTML",
+        "CSS",
+        "React JS",
+        "Redux",
+        "Next JS",
+        "Tailwind CSS",
+        "REST API"
+      ],
+      "missing_mandatory": [
+        "Axios",
+        "JSON"
+      ]
+    }
+  },
+  "invitation": "Hi ANKUSH SINGH,\n\nWhat a delight it was to read your resume! Your experience with React JS, Redux, and Next JS shines through, and these are exactly some of the key skills we value for our React Frontend Developer position here at Faskum Technologies.\n\nYour stint as a Software Developer Intern at CHARM AI TECHNOLOGIES was particularly impressive. The way you automated Salesforce workflows and enhanced backend systems for a banking client shows a clear knack for problem-solving and innovation. We loved how you harnessed your skills to reduce manual effort and ensure more efficient processes.\n\nWe think you could bring a lot of value to our team and would love to explore this possibility further. How about we set up an interview to discuss your experiences and see how your skills could benefit our projects? \n\nPlease let us know a date and time that works best for you. We're pretty flexible and eager to hear more about your experiences and goals.\n\nLooking forward to connecting!\nBest regards,\nHR Team at\nFaskum Technologies"
+}

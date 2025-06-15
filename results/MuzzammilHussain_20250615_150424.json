@@ -1,0 +1,29 @@
+{
+  "candidate_name": "MuzzammilHussain",
+  "timestamp": "2025-06-15T15:04:24.995312",
+  "analysis": {
+    "overall_assessment": {
+      "total_score": 95,
+      "match_percentage": "95%",
+      "eligibility": "EXCELLENT_MATCH",
+      "recommendation": "STRONG_HIRE",
+      "key_strengths": [
+        "HTML5",
+        "CSS3",
+        "React.js",
+        "Next.js",
+        "Tailwind CSS",
+        "Redux",
+        "REST APIs",
+        "Axios",
+        "JSON",
+        "Redux Toolkit",
+        "TanStack Query"
+      ],
+      "missing_mandatory": [
+        "ShadCN"
+      ]
+    }
+  },
+  "invitation": "Hi MuzzammilHussain,\n\nWe've been looking over your resume and we're quite impressed! Your technical proficiency in React.js, Next.js, and Tailwind CSS, coupled with your background in Computer Science and Engineering, really stands out. It's clear you have a solid understanding of a wide range of technologies that are key for our React Frontend Developer position.\n\nYour experience with Redux and TanStack Query also caught our eye. These skills are crucial for the role and we believe you could bring a lot of value to the team.\n\nWe're eager to hear more about your projects and experiences, especially your work with REST APIs and Axios. It would be great to dive deeper into how you've applied these skills in real-world scenarios.\n\nHow about we set up a time to chat? We'd love to explore this opportunity with you and discuss how your skills and passions could align with our vision at Faskum Technologies.\n\nLooking forward to connecting!\nBest regards,\nHR Team at Faskum Technologies"
+}

@@ -1,0 +1,26 @@
+{
+  "candidate_name": "RohitRaj",
+  "timestamp": "2025-06-15T14:46:25.856270",
+  "analysis": {
+    "overall_assessment": {
+      "total_score": 95,
+      "match_percentage": "95%",
+      "eligibility": "EXCELLENT_MATCH",
+      "recommendation": "STRONG_HIRE",
+      "key_strengths": [
+        "HTML5",
+        "CSS3",
+        "React.js",
+        "Redux",
+        "Tailwind CSS",
+        "REST APIs"
+      ],
+      "missing_mandatory": [
+        "Next.js",
+        "Axios",
+        "JSON"
+      ]
+    }
+  },
+  "invitation": "Hi RohitRaj,\n\nI hope this note catches you in the middle of a great day! I'm reaching out because your profile caught our eye here at Faskum Technologies. Your experience as a Frontend Developer at EDT ECH Innovate Pvt. Ltd. along with your expertise in HTML5, CSS3, and React.js is quite impressive.\n\nWe noted your hand in developing responsive websites and your ability to work seamlessly with UX design and backend teams. Your knack for improving page speed and SEO rankings by reducing LCP and FCP is something we value, and we think your skill in integrating RESTful APIs would make you a brilliant fit for our React Frontend Developer role.\n\nWe'd love to have a chat with you and explore how your skills and experiences could contribute to our team. Are you available for a brief call sometime next week?\n\nLooking forward to connecting!\nBest regards,\nHR Team at\nFaskum Technologies"
+}

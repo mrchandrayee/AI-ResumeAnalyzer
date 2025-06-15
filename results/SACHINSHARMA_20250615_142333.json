@@ -1,0 +1,27 @@
+{
+  "candidate_name": "SACHINSHARMA",
+  "timestamp": "2025-06-15T14:23:33.656341",
+  "analysis": {
+    "overall_assessment": {
+      "total_score": 80,
+      "match_percentage": "80%",
+      "eligibility": "GOOD_MATCH",
+      "recommendation": "INTERVIEW",
+      "key_strengths": [
+        "HTML",
+        "CSS",
+        "React.js",
+        "API integration"
+      ],
+      "missing_mandatory": [
+        "Next.js",
+        "Tailwind CSS",
+        "Redux",
+        "REST APIs",
+        "Axios",
+        "JSON"
+      ]
+    }
+  },
+  "invitation": null
+}

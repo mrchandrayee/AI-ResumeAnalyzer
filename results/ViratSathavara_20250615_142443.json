@@ -1,0 +1,26 @@
+{
+  "candidate_name": "ViratSathavara",
+  "timestamp": "2025-06-15T14:24:43.452229",
+  "analysis": {
+    "overall_assessment": {
+      "total_score": 95,
+      "match_percentage": "95%",
+      "eligibility": "EXCELLENT_MATCH",
+      "recommendation": "STRONG_HIRE",
+      "key_strengths": [
+        "HTML5",
+        "CSS3",
+        "React.js",
+        "Redux",
+        "Axios",
+        "Tailwind CSS",
+        "REST APIs",
+        "JSON"
+      ],
+      "missing_mandatory": [
+        "Next.js"
+      ]
+    }
+  },
+  "invitation": "Hi Virat,\n\nWe were excited to come across your application for the React Frontend Developer role at Faskum Technologies. Your hands-on experience in building responsive and interactive web applications using React.js, JavaScript, HTML, and CSS really caught our eye.\n\nWe were particularly impressed by your work on QuickHub, a feature-rich SaaS platform. Your proficiency with modern UI libraries, like Tailwind CSS, and your understanding of component-based architecture and reusable UI patterns are exactly the kind of skills we value here at Faskum.\n\nWe'd love to invite you for an interview so we can learn more about you and discuss how your passion for clean code and scalable solutions could benefit our team and projects.\n\nPlease let us know a time that works for you in the coming week and we'll do our best to accommodate it. \n\nLooking forward to connecting!\n\nBest regards,\nHR Team at\nFaskum Technologies"
+}

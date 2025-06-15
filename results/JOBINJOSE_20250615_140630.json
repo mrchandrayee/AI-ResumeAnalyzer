@@ -1,0 +1,33 @@
+{
+  "candidate_name": "JOBINJOSE",
+  "timestamp": "2025-06-15T14:06:30.372302",
+  "analysis": {
+    "overall_assessment": {
+      "total_score": 80,
+      "match_percentage": "80%",
+      "eligibility": "GOOD_MATCH",
+      "recommendation": "INTERVIEW",
+      "key_strengths": [
+        "HTML5",
+        "CSS",
+        "React JS",
+        "REST API",
+        "Python",
+        "Django",
+        "JavaScript",
+        "SQL",
+        "AWS",
+        "Node Js"
+      ],
+      "missing_mandatory": [
+        "CSS3",
+        "Next.js",
+        "Tailwind CSS",
+        "Redux",
+        "Axios",
+        "JSON"
+      ]
+    }
+  },
+  "invitation": null
+}

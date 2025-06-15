@@ -1,0 +1,690 @@
+{% extends "base.html" %}
+
+{% block title %}Resume Analyzer - Upload & Analyze{% endblock %}
+
+{% block extra_head %}
+<style>
+    .hero-gradient {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    
+    .feature-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .feature-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    }
+    
+    .upload-dropzone {
+        min-height: 300px;
+        transition: all 0.3s ease;
+    }
+    
+    .analysis-card {
+        background: linear-gradient(145deg, #ffffff, #f3f4f6);
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+    
+    .score-circle {
+        background: conic-gradient(from 0deg, #10b981 0deg, #10b981 var(--percentage), #e5e7eb var(--percentage), #e5e7eb 360deg);
+        border-radius: 50%;
+        position: relative;
+    }
+    
+    .score-circle::before {
+        content: '';
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        right: 10px;
+        bottom: 10px;
+        background: white;
+        border-radius: 50%;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="hero-gradient rounded-3xl p-8 mb-12 text-white">
+    <div class="max-w-4xl mx-auto text-center">
+        <h1 class="text-4xl md:text-6xl font-bold mb-6">
+            AI-Powered Resume Analysis
+        </h1>
+        <p class="text-xl md:text-2xl mb-8 opacity-90">
+            Upload resumes, get instant AI analysis, and make data-driven hiring decisions
+        </p>
+        <div class="flex flex-wrap justify-center gap-4 text-sm">
+            <span class="bg-white bg-opacity-20 px-4 py-2 rounded-full">
+                <i class="fas fa-brain mr-2"></i>GPT-4 Powered
+            </span>
+            <span class="bg-white bg-opacity-20 px-4 py-2 rounded-full">
+                <i class="fas fa-bolt mr-2"></i>Instant Results
+            </span>
+            <span class="bg-white bg-opacity-20 px-4 py-2 rounded-full">
+                <i class="fas fa-shield-alt mr-2"></i>Secure & Private
+            </span>
+        </div>
+    </div>
+</div>
+
+<!-- Upload Section -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+    <!-- Upload Area -->
+    <div class="glass-card rounded-2xl p-8">
+        <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+            <i class="fas fa-cloud-upload-alt text-blue-500 mr-3"></i>
+            Upload Resume
+        </h2>
+        
+        <form id="upload-form" enctype="multipart/form-data" class="space-y-6">
+            <div id="upload-dropzone" class="upload-area upload-dropzone border-2 border-dashed border-gray-300 rounded-xl p-8 text-center cursor-pointer hover:border-blue-500 transition-all">
+                <input type="file" id="file-input" name="file" accept=".pdf" class="hidden">
+                <div id="upload-content">
+                    <i class="fas fa-file-pdf text-6xl text-gray-400 mb-4"></i>
+                    <p class="text-lg font-medium text-gray-700 mb-2">Drop your PDF resume here</p>
+                    <p class="text-sm text-gray-500 mb-4">or click to browse files</p>
+                    <button type="button" class="bg-blue-500 text-white px-6 py-2 rounded-lg hover:bg-blue-600 transition-colors">
+                        <i class="fas fa-folder-open mr-2"></i>Choose File
+                    </button>
+                </div>
+                
+                <div id="file-preview" class="hidden">
+                    <i class="fas fa-file-pdf text-6xl text-red-500 mb-4"></i>
+                    <p id="file-name" class="text-lg font-medium text-gray-700 mb-2"></p>
+                    <p id="file-size" class="text-sm text-gray-500 mb-4"></p>
+                    <button type="button" id="remove-file" class="text-red-500 hover:text-red-700 transition-colors">
+                        <i class="fas fa-times mr-1"></i>Remove
+                    </button>
+                </div>
+            </div>
+            
+            <button type="submit" id="analyze-btn" class="w-full bg-gradient-to-r from-blue-500 to-purple-600 text-white py-3 px-6 rounded-xl font-medium hover:from-blue-600 hover:to-purple-700 transition-all disabled:opacity-50 disabled:cursor-not-allowed">
+                <i class="fas fa-magic mr-2"></i>
+                <span id="btn-text">Analyze Resume</span>
+            </button>
+        </form>
+        
+        <!-- Progress Bar -->
+        <div id="progress-container" class="hidden mt-6">
+            <div class="flex justify-between text-sm text-gray-600 mb-2">
+                <span id="progress-text">Uploading...</span>
+                <span id="progress-percentage">0%</span>
+            </div>
+            <div class="w-full bg-gray-200 rounded-full h-2">
+                <div id="progress-bar" class="bg-gradient-to-r from-blue-500 to-purple-600 h-2 rounded-full progress-bar" style="width: 0%"></div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Instructions -->
+    <div class="space-y-6">
+        <div class="glass-card rounded-2xl p-6">
+            <h3 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+                <i class="fas fa-info-circle text-blue-500 mr-3"></i>
+                How It Works
+            </h3>
+            <div class="space-y-4">
+                <div class="flex items-start space-x-3">
+                    <div class="w-8 h-8 bg-blue-500 text-white rounded-full flex items-center justify-center font-bold text-sm">1</div>
+                    <div>
+                        <h4 class="font-medium text-gray-800">Upload PDF Resume</h4>
+                        <p class="text-sm text-gray-600">Select a PDF file containing the candidate's resume</p>
+                    </div>
+                </div>
+                <div class="flex items-start space-x-3">
+                    <div class="w-8 h-8 bg-purple-500 text-white rounded-full flex items-center justify-center font-bold text-sm">2</div>
+                    <div>
+                        <h4 class="font-medium text-gray-800">AI Analysis</h4>
+                        <p class="text-sm text-gray-600">Our GPT-4 model analyzes skills, experience, and fit</p>
+                    </div>
+                </div>
+                <div class="flex items-start space-x-3">
+                    <div class="w-8 h-8 bg-green-500 text-white rounded-full flex items-center justify-center font-bold text-sm">3</div>
+                    <div>
+                        <h4 class="font-medium text-gray-800">Get Results</h4>
+                        <p class="text-sm text-gray-600">Receive detailed analysis and interview recommendations</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+          <div class="glass-card rounded-2xl p-6">
+            <h3 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+                <i class="fas fa-bullseye text-green-500 mr-3"></i>
+                What We Analyze
+            </h3>
+            <div class="mb-4">
+                <h4 class="font-semibold text-gray-800 mb-2 text-sm">🚨 Critical Skills (Must Have All):</h4>
+                <ul class="space-y-1 text-sm text-gray-600 ml-4">
+                    <li><i class="fas fa-star text-yellow-500 mr-2"></i>Next.js</li>
+                    <li><i class="fas fa-star text-yellow-500 mr-2"></i>Axios</li>
+                    <li><i class="fas fa-star text-yellow-500 mr-2"></i>JSON</li>
+                    <li><i class="fas fa-star text-yellow-500 mr-2"></i>React.js</li>
+                </ul>
+            </div>
+            <h4 class="font-semibold text-gray-800 mb-2 text-sm">📊 Additional Analysis:</h4>
+            <ul class="space-y-2 text-sm text-gray-600">
+                <li><i class="fas fa-check text-green-500 mr-2"></i>Technical Skills Match</li>
+                <li><i class="fas fa-check text-green-500 mr-2"></i>Experience Level</li>
+                <li><i class="fas fa-check text-green-500 mr-2"></i>Education Background</li>
+                <li><i class="fas fa-check text-green-500 mr-2"></i>Project Portfolio</li>
+                <li><i class="fas fa-check text-green-500 mr-2"></i>Industry Fit</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- Analysis Results -->
+<div id="results-container" class="hidden fade-in">
+    <div class="analysis-card p-8 mb-8">
+        <h2 class="text-3xl font-bold text-gray-800 mb-6 flex items-center">
+            <i class="fas fa-chart-line text-green-500 mr-3"></i>
+            Analysis Results
+        </h2>
+        
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+            <!-- Score Circle -->
+            <div class="text-center">
+                <div class="score-circle w-32 h-32 mx-auto mb-4 relative flex items-center justify-center" id="score-circle">
+                    <div class="absolute inset-4 bg-white rounded-full flex items-center justify-center">
+                        <div class="text-center">
+                            <div id="score-number" class="text-2xl font-bold text-gray-800">0</div>
+                            <div class="text-xs text-gray-500">Score</div>
+                        </div>
+                    </div>
+                </div>
+                <h3 id="candidate-name" class="text-xl font-bold text-gray-800 mb-2">Candidate Name</h3>
+                <p id="match-percentage" class="text-lg text-gray-600">0% Match</p>
+            </div>
+            
+            <!-- Quick Stats -->
+            <div class="lg:col-span-2 grid grid-cols-2 gap-4">
+                <div class="bg-green-50 p-4 rounded-xl">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-green-600 font-medium">Eligibility</p>
+                            <p id="eligibility-status" class="text-lg font-bold text-green-800">-</p>
+                        </div>
+                        <i class="fas fa-check-circle text-2xl text-green-500"></i>
+                    </div>
+                </div>
+                
+                <div class="bg-blue-50 p-4 rounded-xl">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-blue-600 font-medium">Recommendation</p>
+                            <p id="recommendation" class="text-lg font-bold text-blue-800">-</p>
+                        </div>
+                        <i class="fas fa-user-check text-2xl text-blue-500"></i>
+                    </div>
+                </div>
+                
+                <div class="bg-purple-50 p-4 rounded-xl">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-purple-600 font-medium">Key Strengths</p>
+                            <p id="strengths-count" class="text-lg font-bold text-purple-800">0</p>
+                        </div>
+                        <i class="fas fa-star text-2xl text-purple-500"></i>
+                    </div>
+                </div>
+                  <div class="bg-purple-50 p-4 rounded-xl">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-purple-600 font-medium">Critical Skills</p>
+                            <p id="critical-skills-status" class="text-lg font-bold text-purple-800">-</p>
+                        </div>
+                        <i class="fas fa-code text-2xl text-purple-500"></i>
+                    </div>
+                </div>
+                
+                <div class="bg-red-50 p-4 rounded-xl">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-red-600 font-medium">Missing Skills</p>
+                            <p id="missing-count" class="text-lg font-bold text-red-800">0</p>
+                        </div>
+                        <i class="fas fa-exclamation-triangle text-2xl text-red-500"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Critical Skills Verification -->
+        <div id="critical-skills-section" class="mb-8">
+            <h4 class="text-lg font-bold text-gray-800 mb-4 flex items-center">
+                <i class="fas fa-star text-yellow-500 mr-2"></i>
+                Critical Skills Verification
+            </h4>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div id="nextjs-status" class="text-center p-3 rounded-lg border">
+                    <i class="fas fa-question-circle text-2xl mb-2 text-gray-400"></i>
+                    <p class="text-sm font-medium">Next.js</p>
+                    <p class="text-xs text-gray-500">Status</p>
+                </div>
+                <div id="axios-status" class="text-center p-3 rounded-lg border">
+                    <i class="fas fa-question-circle text-2xl mb-2 text-gray-400"></i>
+                    <p class="text-sm font-medium">Axios</p>
+                    <p class="text-xs text-gray-500">Status</p>
+                </div>
+                <div id="json-status" class="text-center p-3 rounded-lg border">
+                    <i class="fas fa-question-circle text-2xl mb-2 text-gray-400"></i>
+                    <p class="text-sm font-medium">JSON</p>
+                    <p class="text-xs text-gray-500">Status</p>
+                </div>
+                <div id="react-status" class="text-center p-3 rounded-lg border">
+                    <i class="fas fa-question-circle text-2xl mb-2 text-gray-400"></i>
+                    <p class="text-sm font-medium">React.js</p>
+                    <p class="text-xs text-gray-500">Status</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Detailed Results -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div>
+                <h4 class="text-lg font-bold text-gray-800 mb-4 flex items-center">
+                    <i class="fas fa-thumbs-up text-green-500 mr-2"></i>
+                    Key Strengths
+                </h4>
+                <div id="strengths-list" class="space-y-2">
+                    <!-- Strengths will be populated here -->
+                </div>
+            </div>
+            
+            <div>
+                <h4 class="text-lg font-bold text-gray-800 mb-4 flex items-center">
+                    <i class="fas fa-exclamation-circle text-red-500 mr-2"></i>
+                    Missing Skills
+                </h4>
+                <div id="missing-list" class="space-y-2">
+                    <!-- Missing skills will be populated here -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- Critical Missing Alert -->
+        <div id="critical-missing-alert" class="hidden mt-8 p-6 bg-red-50 rounded-xl border border-red-200">
+            <h4 class="text-lg font-bold text-red-800 mb-4 flex items-center">
+                <i class="fas fa-exclamation-triangle text-red-600 mr-2"></i>
+                Critical Skills Missing
+            </h4>
+            <div id="critical-missing-content" class="bg-white p-4 rounded-lg border text-red-700">
+                <!-- Critical missing content will be populated here -->
+            </div>
+        </div>
+        
+        <!-- Interview Invitation -->
+        <div id="invitation-section" class="hidden mt-8 p-6 bg-green-50 rounded-xl border border-green-200">
+            <h4 class="text-lg font-bold text-green-800 mb-4 flex items-center">
+                <i class="fas fa-envelope text-green-600 mr-2"></i>
+                Interview Invitation Generated
+            </h4>
+            <div id="invitation-content" class="bg-white p-4 rounded-lg border text-gray-700 whitespace-pre-line">
+                <!-- Invitation content will be populated here -->
+            </div>
+        </div>
+        
+        <!-- Rejection Notice -->
+        <div id="rejection-section" class="hidden mt-8 p-6 bg-red-50 rounded-xl border border-red-200">
+            <h4 class="text-lg font-bold text-red-800 mb-4 flex items-center">
+                <i class="fas fa-times-circle text-red-600 mr-2"></i>
+                Candidate Not Selected
+            </h4>
+            <p class="text-red-700">
+                This candidate does not meet the minimum 90% match requirement for this position.
+                The analysis shows significant gaps in required skills or experience.
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- Features Section -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+    <div class="feature-card glass-card rounded-2xl p-6 text-center">
+        <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i class="fas fa-brain text-2xl text-blue-600"></i>
+        </div>
+        <h3 class="text-xl font-bold text-gray-800 mb-3">AI-Powered Analysis</h3>
+        <p class="text-gray-600">Advanced GPT-4 technology analyzes resumes with human-like understanding and accuracy.</p>
+    </div>
+    
+    <div class="feature-card glass-card rounded-2xl p-6 text-center">
+        <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i class="fas fa-bolt text-2xl text-green-600"></i>
+        </div>
+        <h3 class="text-xl font-bold text-gray-800 mb-3">Instant Results</h3>
+        <p class="text-gray-600">Get comprehensive analysis results in seconds, not hours. Speed up your hiring process.</p>
+    </div>
+    
+    <div class="feature-card glass-card rounded-2xl p-6 text-center">
+        <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i class="fas fa-chart-bar text-2xl text-purple-600"></i>
+        </div>
+        <h3 class="text-xl font-bold text-gray-800 mb-3">Detailed Reports</h3>
+        <p class="text-gray-600">Comprehensive scoring, skill matching, and personalized interview invitations.</p>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+$(document).ready(function() {
+    const uploadForm = $('#upload-form');
+    const fileInput = $('#file-input');
+    const uploadDropzone = $('#upload-dropzone');
+    const uploadContent = $('#upload-content');
+    const filePreview = $('#file-preview');
+    const fileName = $('#file-name');
+    const fileSize = $('#file-size');
+    const removeFileBtn = $('#remove-file');
+    const analyzeBtn = $('#analyze-btn');
+    const btnText = $('#btn-text');
+    const progressContainer = $('#progress-container');
+    const progressBar = $('#progress-bar');
+    const progressText = $('#progress-text');
+    const progressPercentage = $('#progress-percentage');
+    const resultsContainer = $('#results-container');
+    
+    let selectedFile = null;
+    
+    // File input change handler
+    fileInput.on('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            handleFileSelect(file);
+        }
+    });
+    
+    // Dropzone click handler
+    uploadDropzone.on('click', function(e) {
+        if (!$(e.target).is('#remove-file')) {
+            fileInput.click();
+        }
+    });
+    
+    // Drag and drop handlers
+    uploadDropzone.on('dragover dragenter', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        $(this).addClass('dragover');
+    });
+    
+    uploadDropzone.on('dragleave dragend', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        $(this).removeClass('dragover');
+    });
+    
+    uploadDropzone.on('drop', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        $(this).removeClass('dragover');
+        
+        const files = e.originalEvent.dataTransfer.files;
+        if (files.length > 0) {
+            const file = files[0];
+            if (file.type === 'application/pdf') {
+                fileInput[0].files = files;
+                handleFileSelect(file);
+            } else {
+                showError('Please select a PDF file');
+            }
+        }
+    });
+    
+    // Remove file handler
+    removeFileBtn.on('click', function(e) {
+        e.stopPropagation();
+        clearFileSelection();
+    });
+    
+    // Form submit handler
+    uploadForm.on('submit', function(e) {
+        e.preventDefault();
+        
+        if (!selectedFile) {
+            showError('Please select a PDF file');
+            return;
+        }
+        
+        analyzeResume();
+    });
+    
+    function handleFileSelect(file) {
+        if (file.type !== 'application/pdf') {
+            showError('Please select a PDF file');
+            return;
+        }
+        
+        if (file.size > 16 * 1024 * 1024) { // 16MB
+            showError('File size must be less than 16MB');
+            return;
+        }
+        
+        selectedFile = file;
+        fileName.text(file.name);
+        fileSize.text(formatFileSize(file.size));
+        
+        uploadContent.addClass('hidden');
+        filePreview.removeClass('hidden');
+        
+        analyzeBtn.prop('disabled', false);
+    }
+    
+    function clearFileSelection() {
+        selectedFile = null;
+        fileInput.val('');
+        uploadContent.removeClass('hidden');
+        filePreview.addClass('hidden');
+        analyzeBtn.prop('disabled', true);
+        resultsContainer.addClass('hidden');
+    }
+    
+    function formatFileSize(bytes) {
+        if (bytes === 0) return '0 Bytes';
+        const k = 1024;
+        const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+        const i = Math.floor(Math.log(bytes) / Math.log(k));
+        return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+    }
+    
+    function analyzeResume() {
+        const formData = new FormData();
+        formData.append('file', selectedFile);
+        
+        // Show loading state
+        analyzeBtn.prop('disabled', true);
+        btnText.html('<i class="fas fa-spinner fa-spin mr-2"></i>Analyzing...');
+        progressContainer.removeClass('hidden');
+        resultsContainer.addClass('hidden');
+        
+        // Simulate progress for better UX
+        let progress = 0;
+        const progressInterval = setInterval(() => {
+            progress += Math.random() * 15;
+            if (progress > 90) {
+                progress = 90;
+                clearInterval(progressInterval);
+            }
+            updateProgress(progress, 'Analyzing resume...');
+        }, 200);
+        
+        // Make API request
+        $.ajax({
+            url: '/upload',
+            type: 'POST',
+            data: formData,
+            processData: false,
+            contentType: false,
+            success: function(response) {
+                clearInterval(progressInterval);
+                updateProgress(100, 'Analysis complete!');
+                
+                setTimeout(() => {
+                    progressContainer.addClass('hidden');
+                    displayResults(response);
+                    resetForm();
+                }, 1000);
+            },
+            error: function(xhr) {
+                clearInterval(progressInterval);
+                progressContainer.addClass('hidden');
+                resetForm();
+                
+                let errorMessage = 'An error occurred while analyzing the resume';
+                if (xhr.responseJSON && xhr.responseJSON.error) {
+                    errorMessage = xhr.responseJSON.error;
+                }
+                showError(errorMessage);
+            }
+        });
+    }
+    
+    function updateProgress(percentage, text) {
+        progressBar.css('width', percentage + '%');
+        progressPercentage.text(Math.round(percentage) + '%');
+        progressText.text(text);
+    }
+      function displayResults(data) {
+        const summary = data.summary;
+        const analysis = data.analysis;
+        const invitation = data.invitation;
+        const isSelected = data.is_selected;
+        const criticalSkillsMet = data.critical_skills_met;
+        
+        // Update score circle
+        const scorePercentage = (summary.score / 100) * 360;
+        $('#score-circle').css('--percentage', scorePercentage + 'deg');
+        $('#score-number').text(summary.score);
+        
+        // Update basic info
+        $('#candidate-name').text(data.candidate_name);
+        $('#match-percentage').text(summary.match_percentage);
+        $('#eligibility-status').text(summary.eligibility.replace(/_/g, ' '));
+        $('#recommendation').text(summary.recommendation.replace(/_/g, ' '));
+        
+        // Update counts
+        $('#strengths-count').text(summary.key_strengths.length);
+        $('#missing-count').text(summary.missing_skills.length);
+        $('#critical-skills-status').text(criticalSkillsMet ? 'All Present' : 'Missing');
+        
+        // Update critical skills verification
+        const skillVerification = summary.skill_verification || {};
+        updateSkillStatus('nextjs-status', skillVerification.nextjs_found, 'Next.js');
+        updateSkillStatus('axios-status', skillVerification.axios_found, 'Axios');
+        updateSkillStatus('json-status', skillVerification.json_found, 'JSON');
+        updateSkillStatus('react-status', skillVerification.react_found, 'React.js');
+        
+        // Populate strengths
+        const strengthsList = $('#strengths-list');
+        strengthsList.empty();
+        summary.key_strengths.forEach(strength => {
+            strengthsList.append(`
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-check text-green-500"></i>
+                    <span class="text-gray-700">${strength}</span>
+                </div>
+            `);
+        });
+        
+        // Populate missing skills
+        const missingList = $('#missing-list');
+        missingList.empty();
+        summary.missing_skills.forEach(skill => {
+            missingList.append(`
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-times text-red-500"></i>
+                    <span class="text-gray-700">${skill}</span>
+                </div>
+            `);
+        });
+        
+        // Show critical missing skills alert if any
+        if (summary.critical_missing && summary.critical_missing.length > 0) {
+            $('#critical-missing-content').html(`
+                <p class="mb-3"><strong>The following critical skills are missing:</strong></p>
+                <ul class="list-disc list-inside space-y-1">
+                    ${summary.critical_missing.map(skill => `<li>${skill}</li>`).join('')}
+                </ul>
+                <p class="mt-3 text-sm">These skills are NON-NEGOTIABLE requirements for this position.</p>
+            `);
+            $('#critical-missing-alert').removeClass('hidden');
+        } else {
+            $('#critical-missing-alert').addClass('hidden');
+        }
+        
+        // Show invitation or rejection
+        if (isSelected && invitation) {
+            $('#invitation-content').text(invitation);
+            $('#invitation-section').removeClass('hidden');
+            $('#rejection-section').addClass('hidden');
+        } else {
+            $('#invitation-section').addClass('hidden');
+            $('#rejection-section').removeClass('hidden');
+            
+            // Update rejection message with specific feedback
+            let rejectionMessage = "This candidate does not meet the minimum requirements for this position.";
+            if (!criticalSkillsMet) {
+                rejectionMessage = "This candidate is missing critical skills (Next.js, Axios, or JSON) that are NON-NEGOTIABLE for this position.";
+            } else if (summary.score < 85) {
+                rejectionMessage = `This candidate scored ${summary.score}/100, which is below our minimum requirement of 85% for this position.`;
+            }
+            $('#rejection-section p').text(rejectionMessage);
+        }
+        
+        // Show results
+        resultsContainer.removeClass('hidden');
+        resultsContainer.addClass('fade-in');
+        
+        // Scroll to results
+        $('html, body').animate({
+            scrollTop: resultsContainer.offset().top - 100
+        }, 1000);
+    }
+    
+    function updateSkillStatus(elementId, found, skillName) {
+        const element = $(`#${elementId}`);
+        if (found) {
+            element.removeClass('border-gray-200 border-red-200').addClass('border-green-200 bg-green-50');
+            element.find('i').removeClass('fas fa-question-circle text-gray-400 fas fa-times-circle text-red-500')
+                   .addClass('fas fa-check-circle text-green-500');
+            element.find('p:last-child').text('Found').removeClass('text-gray-500 text-red-500').addClass('text-green-600');
+        } else {
+            element.removeClass('border-gray-200 border-green-200').addClass('border-red-200 bg-red-50');
+            element.find('i').removeClass('fas fa-question-circle text-gray-400 fas fa-check-circle text-green-500')
+                   .addClass('fas fa-times-circle text-red-500');
+            element.find('p:last-child').text('Missing').removeClass('text-gray-500 text-green-600').addClass('text-red-500');
+        }
+    }
+    
+    function resetForm() {
+        analyzeBtn.prop('disabled', false);
+        btnText.html('<i class="fas fa-magic mr-2"></i>Analyze Resume');
+    }
+    
+    function showError(message) {
+        // Create and show error toast
+        const errorToast = $(`
+            <div class="fixed top-4 right-4 bg-red-500 text-white px-6 py-4 rounded-lg shadow-lg z-50 error-toast">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <span>${message}</span>
+                </div>
+            </div>
+        `);
+        
+        $('body').append(errorToast);
+        
+        setTimeout(() => {
+            errorToast.fadeOut(500, function() {
+                $(this).remove();
+            });
+        }, 5000);
+    }
+});
+</script>
+{% endblock %}

@@ -1,0 +1,27 @@
+{
+  "candidate_name": "SujataLatpate",
+  "timestamp": "2025-06-15T14:10:33.574258",
+  "analysis": {
+    "overall_assessment": {
+      "total_score": 95,
+      "match_percentage": "95%",
+      "eligibility": "EXCELLENT_MATCH",
+      "recommendation": "STRONG_HIRE",
+      "key_strengths": [
+        "HTML5",
+        "CSS3",
+        "React.js",
+        "Redux",
+        "REST APIs",
+        "Context API",
+        "Tailwind CSS"
+      ],
+      "missing_mandatory": [
+        "Next.js",
+        "Axios",
+        "JSON"
+      ]
+    }
+  },
+  "invitation": "Hi Sujata,\n\nWe came across your profile and were quite impressed by your experience as a React Developer. Your knack for building scalable web applications using React.js and Redux, coupled with your strong expertise in front-end development, really caught our eye.\n\nWe think your passion for delivering excellent user experiences matches up perfectly with what we're looking for here at Faskum Technologies. We believe your skills in HTML5, CSS3, and REST APIs could be a great addition to our team.\n\nWe'd love to invite you for an interview so we can learn more about you and discuss how your experience at Infosys can translate into success in our React Frontend Developer role. We're excited to hear more about your work and see if we might be a good fit for each other.\n\nLooking forward to connecting!\n\nBest regards,\nHR Team at\nFaskum Technologies"
+}

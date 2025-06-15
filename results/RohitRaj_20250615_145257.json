@@ -1,0 +1,26 @@
+{
+  "candidate_name": "RohitRaj",
+  "timestamp": "2025-06-15T14:52:57.517470",
+  "analysis": {
+    "overall_assessment": {
+      "total_score": 95,
+      "match_percentage": "95%",
+      "eligibility": "EXCELLENT_MATCH",
+      "recommendation": "STRONG_HIRE",
+      "key_strengths": [
+        "HTML5",
+        "CSS3",
+        "React.js",
+        "Tailwind CSS",
+        "Redux",
+        "REST APIs"
+      ],
+      "missing_mandatory": [
+        "Next.js",
+        "Axios",
+        "JSON"
+      ]
+    }
+  },
+  "invitation": "Hi RohitRaj,\n\nWe loved the energy in your application for the React Frontend Developer position at Faskum Technologies! Your hands-on experience with React.js and the work you've done on responsive websites really caught our eye.\n\nWe were particularly impressed with how you've utilized React.js to build dynamic, reusable components and how your collaboration with UX design teams translated into functional and user-friendly web pages. It's clear that you understand the importance of seamless user experiences and development efficiency - something we value a lot here at Faskum Technologies.\n\nWe're interested in hearing more about your projects, especially the one where you optimized to reduce LCP and FCP, resulting in a significant increase in page speed. We love someone who knows how to improve SEO rankings!\n\nHow about we set up a time to chat? We'd like to dive deeper into your experience and see if we're a good fit for each other. We're excited to learn more about you beyond the paper.\n\nLooking forward to connecting!\nBest regards,\nHR Team at\nFaskum Technologies"
+}

@@ -1,0 +1,31 @@
+{
+  "candidate_name": "TusharSapkal",
+  "timestamp": "2025-06-15T16:45:06.185849",
+  "analysis": {
+    "overall_assessment": {
+      "total_score": 95,
+      "match_percentage": "95%",
+      "eligibility": "EXCELLENT_MATCH",
+      "recommendation": "STRONG_HIRE",
+      "key_strengths": [
+        "HTML",
+        "CSS",
+        "ReactJS",
+        "Tailwind CSS",
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "JavaScript",
+        "MySQL",
+        "REST APIs"
+      ],
+      "missing_mandatory": [
+        "Next.js",
+        "Redux",
+        "Axios",
+        "JSON"
+      ]
+    }
+  },
+  "invitation": "Hi TusharSapkal,\n\nWe came across your application for the React Frontend Developer position at Faskum Technologies, and we're quite impressed! Your skills in HTML, CSS, ReactJS, and especially your proficiency with Node.js and MongoDB really catch our eye.\n\nWe were particularly intrigued by your project, ContentHub. The fact that you built a web app using ReactJS, Bootstrap, Node.js, and MongoDB and implemented secure user authentication is exactly the kind of expertise we're looking for at Faskum.\n\nIt's clear you have a knack for creating user-friendly interfaces and integrating complex functionalities. We'd love to hear more about this project and your experiences with these technologies.\n\nHow about we set up a time to chat so we can learn more about each other? We're excited to discuss how your skills and experiences can add value to our team and the deliverables you'd be working on.\n\nLooking forward to connecting!\nBest regards,\nHR Team at\nFaskum Technologies"
+}

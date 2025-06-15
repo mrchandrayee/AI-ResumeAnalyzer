@@ -1,0 +1,27 @@
+{
+  "candidate_name": "sureshparre",
+  "timestamp": "2025-06-15T14:55:18.409288",
+  "analysis": {
+    "overall_assessment": {
+      "total_score": 95,
+      "match_percentage": "95%",
+      "eligibility": "EXCELLENT_MATCH",
+      "recommendation": "STRONG_HIRE",
+      "key_strengths": [
+        "HTML5",
+        "CSS3",
+        "React.js",
+        "Next.js",
+        "Tailwind CSS",
+        "Redux",
+        "REST APIs",
+        "Axios",
+        "JSON",
+        "React Query",
+        "Context Api"
+      ],
+      "missing_mandatory": []
+    }
+  },
+  "invitation": "Hi Sureshparre,\n\nWe've been looking through your application for the React Frontend Developer position here at Faskum Technologies, and we're impressed! Your skills in HTML5, CSS3, and especially your mastery in React.js and Next.js have caught our eye.\n\nWe understand you've got around 3 years of experience under your belt, and your proficiency in Tailwind CSS and API Handling & Authentication with Axios and JWT also stood out to us. Your experience with these tools aligns well with our current tech stack, and we're excited by the value you could bring to our team.\n\nWe'd love to further discuss your skills and experience and see if we'd be a good fit for each other. How about we set up a time for an interview? We're confident that your analytical thinking and troubleshooting skills would make a great addition to our team.\n\nLooking forward to connecting!\n\nBest regards,\nHR Team at\nFaskum Technologies"
+}

@@ -1,0 +1,26 @@
+{
+  "candidate_name": "MangayarkarasiAhnandhaShreeMoneyA",
+  "timestamp": "2025-06-15T15:52:17.333704",
+  "analysis": {
+    "overall_assessment": {
+      "total_score": 80,
+      "match_percentage": "80%",
+      "eligibility": "GOOD_MATCH",
+      "recommendation": "INTERVIEW",
+      "key_strengths": [
+        "HTML5",
+        "CSS3"
+      ],
+      "missing_mandatory": [
+        "React.js",
+        "Next.js",
+        "Tailwind CSS",
+        "Redux",
+        "REST APIs",
+        "Axios",
+        "JSON"
+      ]
+    }
+  },
+  "invitation": null
+}

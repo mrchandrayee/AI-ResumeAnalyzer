@@ -1,0 +1,27 @@
+{
+  "candidate_name": "JaswinderSingh",
+  "timestamp": "2025-06-15T13:56:57.999397",
+  "analysis": {
+    "overall_assessment": {
+      "total_score": 95,
+      "match_percentage": "95%",
+      "eligibility": "EXCELLENT_MATCH",
+      "recommendation": "STRONG_HIRE",
+      "key_strengths": [
+        "HTML5",
+        "CSS3",
+        "React.js",
+        "Tailwind CSS",
+        "Redux",
+        "REST APIs",
+        "Axios",
+        "JSON",
+        "React Query"
+      ],
+      "missing_mandatory": [
+        "Next.js"
+      ]
+    }
+  },
+  "invitation": "Hi Jaswinder,\n\nWe've had a chance to review your application for the React Frontend Developer position here at Faskum Technologies, and we've been impressed by your skills and experience. Your knack for React.js and Tailwind CSS, along with your knowledge of REST APIs and React Query, really caught our attention. \n\nIt's clear from your work on ProManage and your time at Cuevette that you have a passion for building full-stack applications and solving the challenges that come with it. We believe you could bring some great insights and ideas to our team.\n\nWe'd love to invite you to an interview where we can dive deeper into your experience and discuss how your skills and passion for development could be an asset to our team. We're excited to learn more about your approach to project management, especially how you used Jira software in tracking project progress during your time at Midland Microfin Ltd.\n\nLooking forward to connecting!\n\nBest regards, \nHR Team at \nFaskum Technologies"
+}

@@ -1,0 +1,28 @@
+{
+  "candidate_name": "RaiyaniJenish",
+  "timestamp": "2025-06-15T14:22:37.190950",
+  "analysis": {
+    "overall_assessment": {
+      "total_score": 95,
+      "match_percentage": "95%",
+      "eligibility": "EXCELLENT_MATCH",
+      "recommendation": "STRONG_HIRE",
+      "key_strengths": [
+        "HTML5",
+        "CSS3",
+        "React.js",
+        "Next.js",
+        "Tailwind CSS",
+        "Redux",
+        "REST APIs",
+        "Axios",
+        "JSON"
+      ],
+      "missing_mandatory": [
+        "Axios",
+        "Redux"
+      ]
+    }
+  },
+  "invitation": "Hi RaiyaniJenish,\n\nWe were thrilled to come across your application for the React Frontend Developer role here at Faskum Technologies. Your academic background and hands-on experience with React.js and Next.js really caught our eye. Moreover, we were impressed by your work at venusapps, particularly your knack for integrating frontend features with backend APIs. It's clear that you understand the importance of smooth data flow and rendering in production apps.\n\nAs we continue to innovate and expand, your skills with Tailwind CSS and commitment to creating superior UI/UX aligns perfectly with our vision. Your experience could bring a lot of value to our team, and we're eager to learn more about your projects and your approach to web development.\n\nWe'd love to invite you for an interview to further discuss your background and what you could bring to Faskum Technologies. Let's find a time that works best for you.\n\nLooking forward to connecting!\n\nBest regards,\nHR Team at Faskum Technologies"
+}

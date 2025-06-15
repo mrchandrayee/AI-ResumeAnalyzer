@@ -1,0 +1,30 @@
+{
+  "candidate_name": "ShobhitNautiyal",
+  "timestamp": "2025-06-15T17:10:50.415651",
+  "analysis": {
+    "overall_assessment": {
+      "total_score": 95,
+      "match_percentage": "95%",
+      "eligibility": "EXCELLENT_MATCH",
+      "recommendation": "STRONG_HIRE",
+      "key_strengths": [
+        "HTML5",
+        "CSS3",
+        "React.js",
+        "Next.js",
+        "Tailwind CSS",
+        "Redux",
+        "REST APIs",
+        "Axios",
+        "JSON",
+        "Redux Toolkit",
+        "ShadCN"
+      ],
+      "missing_mandatory": [
+        "HTML5",
+        "CSS3"
+      ]
+    }
+  },
+  "invitation": "Hi Shobhit,\n\nWe came across your profile and were genuinely impressed by your accomplishments as a React.js Developer at Cling Info Tech. Your work in engineering and deploying high-performance web applications using Next.js and ShadCN stood out to us. We're always looking for people who can bring fresh perspectives and innovative ideas, and your work certainly speaks volumes in that regard.\n\nAlso, we noticed your knack for utilizing advanced React patterns, such as custom hooks and state management with Redux Toolkit. The fact that you were able to cut the average rendering time by 30% is no small feat and aligns well with what we value at Faskum Technologies.\n\nWe're currently on the lookout for a React Frontend Developer, and we believe someone with your background and experience would be a great fit. We'd love the chance to discuss this opportunity with you and learn more about your future career goals.\n\nOur team is excited to meet you, and we look forward to exploring how your skills might complement our team's goals. We'd be delighted if you could let us know your availability so we could schedule a chat at a time that works best for you.\n\nLooking forward to connecting!\n\nBest regards,\nHR Team at \nFaskum Technologies"
+}

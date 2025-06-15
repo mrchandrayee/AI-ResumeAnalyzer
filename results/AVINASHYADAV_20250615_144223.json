@@ -1,0 +1,28 @@
+{
+  "candidate_name": "AVINASHYADAV",
+  "timestamp": "2025-06-15T14:42:23.222352",
+  "analysis": {
+    "overall_assessment": {
+      "total_score": 95,
+      "match_percentage": "95%",
+      "eligibility": "EXCELLENT_MATCH",
+      "recommendation": "STRONG_HIRE",
+      "key_strengths": [
+        "HTML",
+        "CSS",
+        "Reactjs",
+        "Next.js",
+        "Tailwind CSS",
+        "Redux",
+        "RESTful API",
+        "Socket io.",
+        "JavaScript"
+      ],
+      "missing_mandatory": [
+        "Axios",
+        "JSON"
+      ]
+    }
+  },
+  "invitation": "Hi Avinash,\n\nI've taken a good look at your resume and I must say, I'm quite impressed. Your experience with React.js and Tailwind CSS at Kartik Engitech Services caught my attention. The online exam preparation platform you worked on sounds like a challenging yet rewarding project, especially the real-time question rendering feature.\n\nAt Faskum Technologies, we value such hands-on experience and your proficiency with HTML, CSS, and JavaScript makes you a strong fit for our React Frontend Developer position. We're currently working on some exciting projects that could benefit from your technical skills and innovative approach.\n\nI'd love to arrange an interview to discuss how your experience and skills could add value to our team. Could you let me know some times that work for you next week?\n\nLooking forward to connecting!\n\nBest regards,\nHR Team at\nFaskum Technologies"
+}

@@ -1,0 +1,27 @@
+{
+  "candidate_name": "AnshulSaxena",
+  "timestamp": "2025-06-15T14:15:32.890816",
+  "analysis": {
+    "overall_assessment": {
+      "total_score": 95,
+      "match_percentage": "95%",
+      "eligibility": "EXCELLENT_MATCH",
+      "recommendation": "STRONG_HIRE",
+      "key_strengths": [
+        "HTML5",
+        "CSS3",
+        "React.js",
+        "Tailwind CSS",
+        "REST APIs",
+        "JSON",
+        "Styled components"
+      ],
+      "missing_mandatory": [
+        "Next.js",
+        "Redux",
+        "Axios"
+      ]
+    }
+  },
+  "invitation": "Hi AnshulSaxena,\n\nWe were excited to come across your resume and learn about your experience with React.js and Tailwind CSS. Your work as a React.js Intern at Talentrise Technokrates Pvt. Ltd, where you developed and maintained front-end applications, caught our attention. We appreciate how you've collaborated with your peers to enhance project features - teamwork is something we greatly value at Faskum Technologies.\n\nWe were also intrigued by your Real Estate Website Source Code project. The use of React and Tailwind CSS for a seamless desktop/mobile experience is precisely the kind of initiative and problem-solving we're looking for in our new React Frontend Developer.\n\nWe think your skills and experience could be a great fit for our team and we'd love to invite you for an interview. This will be a chance for us to delve into your experiences and for you to get a better understanding of our work culture and the projects you could be working on.\n\nCould you let us know a few dates and times in the next week that work well for you?\n\nLooking forward to connecting!\n\nBest regards,\nHR Team at\nFaskum Technologies"
+}

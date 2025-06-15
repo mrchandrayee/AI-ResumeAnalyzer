@@ -1,0 +1,26 @@
+{
+  "candidate_name": "ASHWINPUTHENPURA",
+  "timestamp": "2025-06-15T14:19:34.770884",
+  "analysis": {
+    "overall_assessment": {
+      "total_score": 95,
+      "match_percentage": "95%",
+      "eligibility": "EXCELLENT_MATCH",
+      "recommendation": "STRONG_HIRE",
+      "key_strengths": [
+        "HTML5",
+        "CSS3",
+        "React.js",
+        "Next.js",
+        "Redux",
+        "REST APIs",
+        "Axios",
+        "JSON"
+      ],
+      "missing_mandatory": [
+        "Tailwind CSS"
+      ]
+    }
+  },
+  "invitation": "Hi Ashwin,\n\nWe're excited! Your profile caught our attention here at Faskum Technologies. We've been on the lookout for someone with your skills and we think you might be a great fit for our React Frontend Developer position.\n\nYour experience with React.js and Next.js, not to mention your proficiency with REST APIs, Axios, and JSON, is impressive. We're particularly intrigued by your demonstrated knack for building scalable web applications and your proficiency with AWS. It sounds like you've got the exact set of skills we need for our team.\n\nWe would love the opportunity to discuss your experiences and how they align with our needs. We're also keen to hear about your work with cloud engineering and DevOps practices.\n\nHow about this - let's set up a chat, maybe we can discuss some of the projects you've worked on and how you envision bringing your expertise to Faskum. \n\nLooking forward to connecting!\n\nBest regards,\nHR Team at Faskum Technologies"
+}

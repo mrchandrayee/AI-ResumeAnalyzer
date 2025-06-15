@@ -1,0 +1,27 @@
+{
+  "candidate_name": "VINITKHANDELWAL",
+  "timestamp": "2025-06-15T14:26:12.176307",
+  "analysis": {
+    "overall_assessment": {
+      "total_score": 95,
+      "match_percentage": "95%",
+      "eligibility": "EXCELLENT_MATCH",
+      "recommendation": "STRONG_HIRE",
+      "key_strengths": [
+        "HTML5",
+        "CSS3",
+        "React.js",
+        "Redux",
+        "REST APIs",
+        "Axios",
+        "JSON",
+        "Tailwind CSS",
+        "Context API"
+      ],
+      "missing_mandatory": [
+        "Next.js"
+      ]
+    }
+  },
+  "invitation": "Hi VINITKHANDELWAL,\n\nWe're excited to say your resume caught our attention! Your experience with React.js and Tailwind CSS, not to mention your hands-on experience with Redux and Context APIs, perfectly aligns with what we're looking for in a React Frontend Developer here at Faskum Technologies.\n\nYour projects at Modulobytes Software, particularly HRMS and E-Commerce, stood out to us. It's clear you have a knack for developing efficient, user-friendly systems, which is at the heart of what we do.\n\nWe believe your skillset could be a fantastic addition to our team and we'd love to chat further. We're keen to hear more about how you've utilized React.js in your previous role, and how you think these skills could benefit our upcoming projects.\n\nCan you join us for a conversation next week? We'd like to learn more about you, discuss the role in detail, and answer any questions you may have.\n\nLooking forward to connecting!\n\nBest regards,\nHR Team at\nFaskum Technologies"
+}

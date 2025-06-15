@@ -1,0 +1,406 @@
+{% extends "base.html" %}
+
+{% block title %}{{ result.candidate_name }} - Analysis Details{% endblock %}
+
+{% block content %}
+<div class="max-w-5xl mx-auto">
+    <!-- Back Button -->
+    <div class="mb-6">
+        <a href="{{ url_for('view_results') }}" 
+           class="inline-flex items-center text-gray-600 hover:text-gray-800 transition-colors">
+            <i class="fas fa-arrow-left mr-2"></i>
+            Back to Results
+        </a>
+    </div>
+    
+    <!-- Header Card -->
+    <div class="bg-gradient-to-r from-blue-600 to-purple-600 rounded-2xl p-8 mb-8 text-white">
+        <div class="flex items-start justify-between">
+            <div>
+                <h1 class="text-3xl font-bold mb-2">{{ result.candidate_name }}</h1>
+                <p class="text-lg opacity-90 mb-4">Detailed Analysis Report</p>
+                <p class="text-sm opacity-75">
+                    <i class="fas fa-clock mr-1"></i>
+                    Analyzed on {{ result.timestamp[:10] }} at {{ result.timestamp[11:19] }}
+                </p>
+            </div>
+            
+            <!-- Overall Score -->
+            {% set overall = result.analysis.overall_assessment %}
+            <div class="text-center">
+                <div class="w-20 h-20 bg-white bg-opacity-20 rounded-full flex items-center justify-center mb-2">
+                    <span class="text-2xl font-bold">{{ overall.total_score }}</span>
+                </div>
+                <p class="text-sm opacity-90">Overall Score</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Quick Stats -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+        <div class="bg-white rounded-xl shadow-lg p-6 text-center">
+            <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                <i class="fas fa-percentage text-blue-600"></i>
+            </div>
+            <h3 class="text-lg font-bold text-gray-800">{{ overall.match_percentage }}</h3>
+            <p class="text-sm text-gray-600">Match Percentage</p>
+        </div>
+        
+        <div class="bg-white rounded-xl shadow-lg p-6 text-center">
+            <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                <i class="fas fa-check-circle text-green-600"></i>
+            </div>
+            <h3 class="text-lg font-bold text-gray-800">{{ overall.eligibility.replace('_', ' ') }}</h3>
+            <p class="text-sm text-gray-600">Eligibility</p>
+        </div>
+        
+        <div class="bg-white rounded-xl shadow-lg p-6 text-center">
+            <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                <i class="fas fa-user-check text-purple-600"></i>
+            </div>
+            <h3 class="text-lg font-bold text-gray-800">{{ overall.recommendation.replace('_', ' ') }}</h3>
+            <p class="text-sm text-gray-600">Recommendation</p>
+        </div>
+        
+        <div class="bg-white rounded-xl shadow-lg p-6 text-center">
+            {% if overall.total_score >= 90 %}
+                <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                    <i class="fas fa-thumbs-up text-green-600"></i>
+                </div>
+                <h3 class="text-lg font-bold text-green-800">Selected</h3>
+                <p class="text-sm text-green-600">For Interview</p>
+            {% else %}
+                <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                    <i class="fas fa-thumbs-down text-red-600"></i>
+                </div>
+                <h3 class="text-lg font-bold text-red-800">Not Selected</h3>
+                <p class="text-sm text-red-600">Below Threshold</p>
+            {% endif %}
+        </div>    </div>
+    
+    <!-- Critical Skills Verification -->
+    {% set skill_verification = overall.get('skill_verification', {}) %}
+    {% if skill_verification %}
+    <div class="bg-white rounded-xl shadow-lg p-6 mb-8">
+        <h2 class="text-xl font-bold text-gray-800 mb-6 flex items-center">
+            <i class="fas fa-star text-yellow-500 mr-3"></i>
+            Critical Skills Verification
+        </h2>
+        
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+            <!-- Next.js -->
+            <div class="text-center p-4 rounded-lg border {% if skill_verification.get('nextjs_found', False) %}border-green-200 bg-green-50{% else %}border-red-200 bg-red-50{% endif %}">
+                <i class="fas {% if skill_verification.get('nextjs_found', False) %}fa-check-circle text-green-500{% else %}fa-times-circle text-red-500{% endif %} text-3xl mb-3"></i>
+                <h3 class="font-bold text-gray-800">Next.js</h3>
+                <p class="text-sm {% if skill_verification.get('nextjs_found', False) %}text-green-600{% else %}text-red-600{% endif %}">
+                    {% if skill_verification.get('nextjs_found', False) %}Found{% else %}Missing{% endif %}
+                </p>
+            </div>
+            
+            <!-- Axios -->
+            <div class="text-center p-4 rounded-lg border {% if skill_verification.get('axios_found', False) %}border-green-200 bg-green-50{% else %}border-red-200 bg-red-50{% endif %}">
+                <i class="fas {% if skill_verification.get('axios_found', False) %}fa-check-circle text-green-500{% else %}fa-times-circle text-red-500{% endif %} text-3xl mb-3"></i>
+                <h3 class="font-bold text-gray-800">Axios</h3>
+                <p class="text-sm {% if skill_verification.get('axios_found', False) %}text-green-600{% else %}text-red-600{% endif %}">
+                    {% if skill_verification.get('axios_found', False) %}Found{% else %}Missing{% endif %}
+                </p>
+            </div>
+            
+            <!-- JSON -->
+            <div class="text-center p-4 rounded-lg border {% if skill_verification.get('json_found', False) %}border-green-200 bg-green-50{% else %}border-red-200 bg-red-50{% endif %}">
+                <i class="fas {% if skill_verification.get('json_found', False) %}fa-check-circle text-green-500{% else %}fa-times-circle text-red-500{% endif %} text-3xl mb-3"></i>
+                <h3 class="font-bold text-gray-800">JSON</h3>
+                <p class="text-sm {% if skill_verification.get('json_found', False) %}text-green-600{% else %}text-red-600{% endif %}">
+                    {% if skill_verification.get('json_found', False) %}Found{% else %}Missing{% endif %}
+                </p>
+            </div>
+            
+            <!-- React.js -->
+            <div class="text-center p-4 rounded-lg border {% if skill_verification.get('react_found', False) %}border-green-200 bg-green-50{% else %}border-red-200 bg-red-50{% endif %}">
+                <i class="fas {% if skill_verification.get('react_found', False) %}fa-check-circle text-green-500{% else %}fa-times-circle text-red-500{% endif %} text-3xl mb-3"></i>
+                <h3 class="font-bold text-gray-800">React.js</h3>
+                <p class="text-sm {% if skill_verification.get('react_found', False) %}text-green-600{% else %}text-red-600{% endif %}">
+                    {% if skill_verification.get('react_found', False) %}Found{% else %}Missing{% endif %}
+                </p>
+            </div>
+        </div>
+        
+        {% set all_critical_found = skill_verification.get('nextjs_found', False) and skill_verification.get('axios_found', False) and skill_verification.get('json_found', False) and skill_verification.get('react_found', False) %}
+        
+        {% if all_critical_found %}
+            <div class="p-4 bg-green-100 rounded-lg border border-green-200">
+                <div class="flex items-center space-x-3">
+                    <i class="fas fa-check-circle text-green-600 text-xl"></i>
+                    <div>
+                        <h4 class="font-bold text-green-800">All Critical Skills Present</h4>
+                        <p class="text-sm text-green-700">This candidate has all the non-negotiable technical requirements.</p>
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <div class="p-4 bg-red-100 rounded-lg border border-red-200">
+                <div class="flex items-center space-x-3">
+                    <i class="fas fa-exclamation-triangle text-red-600 text-xl"></i>
+                    <div>
+                        <h4 class="font-bold text-red-800">Critical Skills Missing</h4>
+                        <p class="text-sm text-red-700">This candidate is missing essential technical requirements and cannot be considered for this position.</p>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+    {% endif %}
+    
+    <!-- Detailed Analysis -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+        <!-- Key Strengths -->
+        <div class="bg-white rounded-xl shadow-lg p-6">
+            <h2 class="text-xl font-bold text-gray-800 mb-6 flex items-center">
+                <i class="fas fa-star text-green-500 mr-3"></i>
+                Key Strengths Found
+            </h2>
+            
+            {% if overall.key_strengths %}
+                <div class="space-y-3">
+                    {% for strength in overall.key_strengths %}
+                        <div class="flex items-start space-x-3 p-3 bg-green-50 rounded-lg">
+                            <i class="fas fa-check-circle text-green-500 mt-1"></i>
+                            <span class="text-gray-700">{{ strength }}</span>
+                        </div>
+                    {% endfor %}
+                </div>
+                
+                <div class="mt-6 p-4 bg-green-100 rounded-lg">
+                    <p class="text-sm text-green-800">
+                        <i class="fas fa-info-circle mr-1"></i>
+                        <strong>{{ overall.key_strengths | length }}</strong> key strengths identified that match job requirements.
+                    </p>
+                </div>
+            {% else %}
+                <div class="text-center py-8">
+                    <i class="fas fa-exclamation-triangle text-yellow-500 text-3xl mb-4"></i>
+                    <p class="text-gray-600">No specific strengths identified in the resume.</p>
+                </div>
+            {% endif %}
+        </div>
+        
+        <!-- Missing Skills -->
+        <div class="bg-white rounded-xl shadow-lg p-6">
+            <h2 class="text-xl font-bold text-gray-800 mb-6 flex items-center">
+                <i class="fas fa-exclamation-triangle text-red-500 mr-3"></i>
+                Missing Mandatory Skills
+            </h2>
+            
+            {% if overall.missing_mandatory %}
+                <div class="space-y-3">
+                    {% for skill in overall.missing_mandatory %}
+                        <div class="flex items-start space-x-3 p-3 bg-red-50 rounded-lg">
+                            <i class="fas fa-times-circle text-red-500 mt-1"></i>
+                            <span class="text-gray-700">{{ skill }}</span>
+                        </div>
+                    {% endfor %}
+                </div>
+                
+                <div class="mt-6 p-4 bg-red-100 rounded-lg">
+                    <p class="text-sm text-red-800">
+                        <i class="fas fa-exclamation-circle mr-1"></i>
+                        <strong>{{ overall.missing_mandatory | length }}</strong> mandatory skills missing from the resume.
+                    </p>
+                </div>
+            {% else %}
+                <div class="text-center py-8">
+                    <i class="fas fa-check-circle text-green-500 text-3xl mb-4"></i>
+                    <p class="text-green-600 font-medium">All mandatory skills found!</p>
+                    <p class="text-gray-600 text-sm">This candidate meets all technical requirements.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+    
+    <!-- Interview Invitation or Rejection Notice -->
+    {% if result.invitation %}
+        <div class="bg-white rounded-xl shadow-lg p-6 mb-8">
+            <h2 class="text-xl font-bold text-gray-800 mb-6 flex items-center">
+                <i class="fas fa-envelope text-green-500 mr-3"></i>
+                Generated Interview Invitation
+            </h2>
+            
+            <div class="bg-green-50 border border-green-200 rounded-lg p-6">
+                <div class="flex items-start space-x-3 mb-4">
+                    <i class="fas fa-check-circle text-green-500 text-xl"></i>
+                    <div>
+                        <h3 class="font-bold text-green-800">Candidate Selected for Interview</h3>
+                        <p class="text-sm text-green-600">This candidate meets the 90%+ requirement threshold</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-4 rounded-lg border-2 border-dashed border-green-300">
+                    <pre class="whitespace-pre-wrap text-gray-700 text-sm font-mono">{{ result.invitation }}</pre>
+                </div>
+                
+                <div class="mt-4 flex space-x-3">
+                    <button onclick="copyInvitation()" class="px-4 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 transition-colors text-sm">
+                        <i class="fas fa-copy mr-1"></i>Copy Text
+                    </button>
+                    <button onclick="emailInvitation()" class="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors text-sm">
+                        <i class="fas fa-envelope mr-1"></i>Email Draft
+                    </button>
+                </div>
+            </div>
+        </div>
+    {% else %}
+        <div class="bg-white rounded-xl shadow-lg p-6 mb-8">
+            <h2 class="text-xl font-bold text-gray-800 mb-6 flex items-center">
+                <i class="fas fa-times-circle text-red-500 mr-3"></i>
+                Candidate Status
+            </h2>
+            
+            <div class="bg-red-50 border border-red-200 rounded-lg p-6">
+                <div class="flex items-start space-x-3 mb-4">
+                    <i class="fas fa-times-circle text-red-500 text-xl"></i>
+                    <div>
+                        <h3 class="font-bold text-red-800">Candidate Not Selected</h3>
+                        <p class="text-sm text-red-600">Score below 90% threshold required for interview</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-4 rounded-lg border-2 border-dashed border-red-300">
+                    <p class="text-gray-700">
+                        This candidate scored <strong>{{ overall.total_score }}/100</strong> ({{ overall.match_percentage }}), 
+                        which is below our minimum requirement of 90% for the {{ "React Frontend Developer" }} position.
+                    </p>
+                    
+                    {% if overall.missing_mandatory %}
+                        <p class="text-gray-700 mt-3">
+                            <strong>Key gaps identified:</strong> Missing {{ overall.missing_mandatory | length }} 
+                            mandatory skill(s) including critical requirements for this role.
+                        </p>
+                    {% endif %}
+                    
+                    <p class="text-gray-600 text-sm mt-3">
+                        Consider for future positions that better match their skill set, or suggest areas for improvement.
+                    </p>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+    
+    <!-- Actions -->
+    <div class="bg-white rounded-xl shadow-lg p-6">
+        <h2 class="text-xl font-bold text-gray-800 mb-6 flex items-center">
+            <i class="fas fa-cogs text-blue-500 mr-3"></i>
+            Actions
+        </h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <button onclick="window.print()" class="w-full px-6 py-3 bg-gray-500 text-white rounded-lg hover:bg-gray-600 transition-colors">
+                <i class="fas fa-print mr-2"></i>
+                Print Report
+            </button>
+            
+            <button onclick="downloadReport()" class="w-full px-6 py-3 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors">
+                <i class="fas fa-download mr-2"></i>
+                Download JSON
+            </button>
+            
+            <a href="{{ url_for('index') }}" class="w-full px-6 py-3 bg-green-500 text-white rounded-lg hover:bg-green-600 transition-colors text-center">
+                <i class="fas fa-plus mr-2"></i>
+                Analyze New Resume
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+const resultData = JSON.parse('{{ result | tojson | safe }}');
+
+function copyInvitation() {
+    const invitation = resultData.invitation;
+    if (invitation) {
+        navigator.clipboard.writeText(invitation).then(function() {
+            showToast('Interview invitation copied to clipboard!', 'success');
+        });
+    }
+}
+
+function emailInvitation() {
+    const invitation = resultData.invitation;
+    const candidate = resultData.candidate_name;
+    if (invitation) {
+        const subject = encodeURIComponent(`Interview Invitation - ${candidate}`);
+        const body = encodeURIComponent(invitation);
+        window.open(`mailto:?subject=${subject}&body=${body}`);
+    }
+}
+
+function downloadReport() {
+    const dataStr = JSON.stringify(resultData, null, 2);
+    const dataBlob = new Blob([dataStr], {type: 'application/json'});
+    const url = URL.createObjectURL(dataBlob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `${resultData.candidate_name}_analysis_report.json`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+    
+    showToast('Report downloaded successfully!', 'success');
+}
+
+function showToast(message, type = 'info') {
+    const toast = $(`
+        <div class="fixed top-4 right-4 bg-${type === 'success' ? 'green' : 'blue'}-500 text-white px-6 py-4 rounded-lg shadow-lg z-50">
+            <div class="flex items-center space-x-2">
+                <i class="fas fa-${type === 'success' ? 'check' : 'info'}-circle"></i>
+                <span>${message}</span>
+            </div>
+        </div>
+    `);
+    
+    $('body').append(toast);
+    
+    setTimeout(() => {
+        toast.fadeOut(500, function() {
+            $(this).remove();
+        });
+    }, 3000);
+}
+
+// Print styles
+window.addEventListener('beforeprint', function() {
+    document.body.classList.add('print-mode');
+});
+
+window.addEventListener('afterprint', function() {
+    document.body.classList.remove('print-mode');
+});
+
+// Add print styles
+const printStyles = `
+    @media print {
+        .print-mode nav,
+        .print-mode footer,
+        .print-mode .no-print {
+            display: none !important;
+        }
+        
+        .print-mode .bg-gradient-to-r {
+            background: #4f46e5 !important;
+            -webkit-print-color-adjust: exact;
+        }
+        
+        .print-mode .shadow-lg {
+            box-shadow: none !important;
+            border: 1px solid #e5e7eb !important;
+        }
+    }
+`;
+
+const styleSheet = document.createElement('style');
+styleSheet.textContent = printStyles;
+document.head.appendChild(styleSheet);
+</script>
+{% endblock %}

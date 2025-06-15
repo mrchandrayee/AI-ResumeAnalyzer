@@ -1,0 +1,26 @@
+{
+  "candidate_name": "RohanWadhwa",
+  "timestamp": "2025-06-15T15:02:33.388835",
+  "analysis": {
+    "overall_assessment": {
+      "total_score": 95,
+      "match_percentage": "95%",
+      "eligibility": "EXCELLENT_MATCH",
+      "recommendation": "STRONG_HIRE",
+      "key_strengths": [
+        "HTML5",
+        "CSS",
+        "React.js",
+        "Tailwind CSS",
+        "Redux Toolkit",
+        "REST APIs"
+      ],
+      "missing_mandatory": [
+        "Next.js",
+        "Axios",
+        "JSON"
+      ]
+    }
+  },
+  "invitation": "Hi Rohan,\n\nWe've had a chance to review your application and resume for the React Frontend Developer position here at Faskum Technologies. We're really impressed! Your experience with React.js and Tailwind CSS caught our eye, and your proficiency with REST APIs is exactly what we're looking for.\n\nIt's clear from your work at Talentrise Technokrate that you have a knack for creating seamless user experiences and writing clean, efficient code. We're excited about the possibility of you bringing that talent to our team.\n\nWe'd love to invite you to an interview so we can discuss your skills and experience in more detail, and explore how they could fit into our team here at Faskum. You can expect a conversation, not an interrogation. We believe interviews should be a two-way street. \n\nPlease let us know when you’d be available to chat. We're flexible and can work around your schedule.\n\nLooking forward to connecting!\n\nBest regards,\nHR Team at\nFaskum Technologies"
+}

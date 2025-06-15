@@ -1,0 +1,26 @@
+{
+  "candidate_name": "KSABHISHEK",
+  "timestamp": "2025-06-15T14:59:20.523200",
+  "analysis": {
+    "overall_assessment": {
+      "total_score": 80,
+      "match_percentage": "80%",
+      "eligibility": "GOOD_MATCH",
+      "recommendation": "INTERVIEW",
+      "key_strengths": [
+        "HTML",
+        "CSS",
+        "React.js",
+        "REST APIs",
+        "Tailwind CSS"
+      ],
+      "missing_mandatory": [
+        "Next.js",
+        "Redux",
+        "Axios",
+        "JSON"
+      ]
+    }
+  },
+  "invitation": null
+}

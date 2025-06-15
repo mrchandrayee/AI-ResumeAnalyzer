@@ -1,0 +1,29 @@
+{
+  "candidate_name": "ChetanSharma",
+  "timestamp": "2025-06-15T14:09:11.304405",
+  "analysis": {
+    "overall_assessment": {
+      "total_score": 95,
+      "match_percentage": "95%",
+      "eligibility": "EXCELLENT_MATCH",
+      "recommendation": "STRONG_HIRE",
+      "key_strengths": [
+        "HTML5",
+        "CSS3",
+        "React.js",
+        "Next.js",
+        "Tailwind CSS",
+        "Redux",
+        "REST APIs",
+        "Axios",
+        "JSON",
+        "Context API",
+        "React Query",
+        "Zustand",
+        "Framer Motion"
+      ],
+      "missing_mandatory": []
+    }
+  },
+  "invitation": "Hi ChetanSharma,\n\nWe've been looking through your application for the React Frontend Developer position at Faskum Technologies, and let's just say – we're impressed! Your mastery over HTML5, CSS3, and React.js came out shining and has caught our attention. The work you've done as a Subject Matter Expert for Chegg Inc, helping people with their programming doubts, and creating various websites and programs demonstrates your skill and dedication in this field.\n\nWe'd love to have a chat with you, not just about your comfort with Next.js and Tailwind CSS, but also hear more about your experiences, especially the ones where you used Zustand and Framer Motion. We're sure there's a lot we can learn from each other. \n\nHow about we set up a time next week? We're eager to dive deeper into your experiences and discuss how you could bring your expertise to Faskum Technologies.\n\nLooking forward to connecting!\n\nBest regards,\nHR Team at\nFaskum Technologies"
+}

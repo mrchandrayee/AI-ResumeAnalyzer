@@ -1,0 +1,28 @@
+{
+  "candidate_name": "JyotiPal",
+  "timestamp": "2025-06-15T16:47:13.359547",
+  "analysis": {
+    "overall_assessment": {
+      "total_score": 80,
+      "match_percentage": "80%",
+      "eligibility": "GOOD_MATCH",
+      "recommendation": "INTERVIEW",
+      "key_strengths": [
+        "HTML/CSS",
+        "ReactJs",
+        "Framer Motion",
+        "Axios",
+        "RESTful APIs",
+        "JSON"
+      ],
+      "missing_mandatory": [
+        "HTML5",
+        "CSS3",
+        "Next.js",
+        "Tailwind CSS",
+        "Redux"
+      ]
+    }
+  },
+  "invitation": null
+}

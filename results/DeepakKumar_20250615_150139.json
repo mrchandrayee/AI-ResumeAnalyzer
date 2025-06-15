@@ -1,0 +1,26 @@
+{
+  "candidate_name": "DeepakKumar",
+  "timestamp": "2025-06-15T15:01:39.895731",
+  "analysis": {
+    "overall_assessment": {
+      "total_score": 95,
+      "match_percentage": "95%",
+      "eligibility": "EXCELLENT_MATCH",
+      "recommendation": "STRONG_HIRE",
+      "key_strengths": [
+        "HTML",
+        "CSS",
+        "Tailwind CSS",
+        "React.js",
+        "Redux",
+        "REST APIs",
+        "Axios",
+        "JSON"
+      ],
+      "missing_mandatory": [
+        "Next.js"
+      ]
+    }
+  },
+  "invitation": "Hi DeepakKumar,\n\nI hope you're doing great. I'm reaching out from Faskum Technologies about your application for our React Frontend Developer position. Your resume really caught our eye - your experience with HTML, CSS, and especially React.js stood out!\n\nIt's clear you've got a solid grasp on these key skills, and I was particularly impressed by your work at Sonawane Tech Solution. The fact that you led the complete development of zamboola.com, a fully dynamic tour booking platform, says a lot about your capabilities.\n\nAt Faskum, we value team players who bring their own unique strengths to the table, and your proven experience with Redux, REST APIs, and Axios certainly fits the bill.\n\nLet's set up a time to chat more about your qualifications and what you could bring to our team. How does a Zoom call next Wednesday at 3 p.m. work for you? Of course, if there's another time that suits you better, feel free to let us know.\n\nLooking forward to connecting!\n\nBest regards,\nHR Team at\nFaskum Technologies"
+}

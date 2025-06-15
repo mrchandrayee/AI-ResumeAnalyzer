@@ -1,0 +1,26 @@
+{
+  "candidate_name": "koturukrishna",
+  "timestamp": "2025-06-15T14:18:29.717441",
+  "analysis": {
+    "overall_assessment": {
+      "total_score": 95,
+      "match_percentage": "95%",
+      "eligibility": "EXCELLENT_MATCH",
+      "recommendation": "STRONG_HIRE",
+      "key_strengths": [
+        "HTML5",
+        "CSS3",
+        "React.js",
+        "Redux",
+        "REST APIs",
+        "Axios",
+        "JSON"
+      ],
+      "missing_mandatory": [
+        "Next.js",
+        "Tailwind CSS"
+      ]
+    }
+  },
+  "invitation": "Hi koturukrishna,\n\nIt's not every day that we come across a profile as impressive as yours! We were thrilled to find your application for the React Frontend Developer position at Faskum Technologies. Your skills in HTML5, CSS3, and React.js, not to mention your experience with Redux and REST APIs, fit perfectly with what we're looking for in a candidate.\n\nYour portfolio, especially the work you've done on the frontend Postman application, caught our eye. It's not just your technical skills, but also your problem-solving abilities that make you a standout candidate. We're excited by the potential of what you could bring to our team.\n\nWe'd love to have a chat about how your skills and experiences could continue to shape our high-performing development teams. How does a meeting next week sound to you? We're flexible with the time, so please let us know what works best.\n\nLooking forward to connecting!\n\nBest regards,\nHR Team at Faskum Technologies"
+}
